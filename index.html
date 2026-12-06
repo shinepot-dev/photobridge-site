@@ -31,6 +31,14 @@
   }
   .button.disabled { opacity: .55; cursor: default; }
   .note { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .requires {
+    display: flex; gap: 14px; align-items: flex-start; text-align: left;
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; padding: 16px 20px; margin: 0 auto 28px; max-width: 560px;
+  }
+  .requires .icon { font-size: 22px; line-height: 1.3; white-space: nowrap; }
+  .requires p { margin: 0; }
+  .requires .later { color: var(--muted); font-size: 15px; margin-top: 4px; }
   section { background: var(--card); border-radius: 18px; padding: 24px 28px; margin-top: 28px; }
   h2 { font-size: 22px; margin: 0 0 14px; }
   ol { margin: 0; padding-left: 22px; }
@@ -54,6 +62,18 @@
     <h1>PhotoBridge</h1>
     <p class="lead" data-lang="en">Your iPhone's new photos and videos, in the Photos app on your Mac. Already there? Skipped.</p>
     <p class="lead" data-lang="ko">iPhone의 새 사진과 동영상을 Mac의 사진 앱으로. 이미 있는 사진은 건너뜁니다.</p>
+
+    <div class="requires" role="note">
+      <span class="icon" aria-hidden="true">📱💻</span>
+      <div data-lang="en">
+        <p><strong>For people who use both an iPhone and a Mac.</strong> PhotoBridge needs its iPhone app and its Mac app; the iPhone app alone can't send anywhere.</p>
+        <p class="later">Windows and Linux aren't supported yet. Support is planned for later.</p>
+      </div>
+      <div data-lang="ko">
+        <p><strong>iPhone과 Mac을 함께 쓰는 분을 위한 앱입니다.</strong> iPhone 앱과 Mac 앱이 모두 필요하며, iPhone 앱만으로는 보낼 수 없습니다.</p>
+        <p class="later">Windows와 Linux는 아직 지원하지 않습니다. 차후 지원 예정입니다.</p>
+      </div>
+    </div>
 
     <!-- When the Mac app is released, set MAC_APP_STORE_URL below. -->
     <a id="store" class="button disabled" href="#" aria-disabled="true">
