@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhotoBridge for Mac</title>
+<meta name="description" content="Send new iPhone photos and videos to the Photos app on your Mac, skipping the ones already there.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root {
+    --bg: #f5f5f7; --card: #fff; --text: #1d1d1f; --muted: #6e6e73; --accent: #0a84ff; --line: #d2d2d7;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #000; --card: #1c1c1e; --text: #f5f5f7; --muted: #a1a1a6; --line: #38383a; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 64px; }
+  header { text-align: center; }
+  header img { width: 112px; height: 112px; border-radius: 24px; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+  h1 { font-size: 40px; margin: 20px 0 8px; letter-spacing: -0.5px; }
+  .lead { font-size: 20px; color: var(--muted); margin: 0 auto 28px; max-width: 560px; }
+  .button {
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 14px;
+    background: var(--text); color: var(--bg); font-weight: 600; font-size: 18px; text-decoration: none;
+  }
+  .button.disabled { opacity: .55; cursor: default; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  section { background: var(--card); border-radius: 18px; padding: 24px 28px; margin-top: 28px; }
+  h2 { font-size: 22px; margin: 0 0 14px; }
+  ol { margin: 0; padding-left: 22px; }
+  ol li { margin: 8px 0; }
+  ul.features { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  ul.features li { padding-left: 30px; position: relative; }
+  ul.features li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 36px; }
+  footer a, .lang a { color: var(--accent); text-decoration: none; }
+  .lang { text-align: right; font-size: 14px; }
+  [data-lang] { display: none; }
+  html[lang="en"] [data-lang="en"], html[lang="ko"] [data-lang="ko"] { display: revert; }
+  html[lang="ko"] body { word-break: keep-all; }
+</style>
+</head>
+<body>
+<main>
+  <div class="lang"><a href="?lang=en">English</a> · <a href="?lang=ko">한국어</a></div>
+  <header>
+    <img src="icon.png" alt="PhotoBridge">
+    <h1>PhotoBridge</h1>
+    <p class="lead" data-lang="en">Your iPhone's new photos and videos, in the Photos app on your Mac. Already there? Skipped.</p>
+    <p class="lead" data-lang="ko">iPhone의 새 사진과 동영상을 Mac의 사진 앱으로. 이미 있는 사진은 건너뜁니다.</p>
+
+    <!-- When the Mac app is released, set MAC_APP_STORE_URL below. -->
+    <a id="store" class="button disabled" href="#" aria-disabled="true">
+      <span data-lang="en">Mac App Store — coming soon</span>
+      <span data-lang="ko">Mac App Store — 곧 출시</span>
+    </a>
+    <p class="note" data-lang="en">Requires macOS 14 or later. The iPhone app needs iOS 17 or later.</p>
+    <p class="note" data-lang="ko">macOS 14 이상이 필요합니다. iPhone 앱은 iOS 17 이상이 필요합니다.</p>
+  </header>
+
+  <section>
+    <h2 data-lang="en">Set up in three steps</h2>
+    <h2 data-lang="ko">세 단계로 준비하기</h2>
+    <ol data-lang="en">
+      <li>Install PhotoBridge on your Mac and open it. Its icon appears in the menu bar.</li>
+      <li>Put your iPhone and Mac on the same Wi‑Fi. In the iPhone app, pick your Mac and confirm that both screens show the same number.</li>
+      <li>To send from anywhere, sign in with the same account on both.</li>
+    </ol>
+    <ol data-lang="ko">
+      <li>Mac에 PhotoBridge를 설치하고 실행하세요. 메뉴 막대에 아이콘이 나타납니다.</li>
+      <li>iPhone과 Mac을 같은 Wi‑Fi에 두고, iPhone 앱에서 Mac을 고른 뒤 두 화면의 숫자가 같은지 확인하세요.</li>
+      <li>밖에서도 보내려면 두 기기에서 같은 계정으로 로그인하세요.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 data-lang="en">What it does</h2>
+    <h2 data-lang="ko">하는 일</h2>
+    <ul class="features" data-lang="en">
+      <li>Sends only what your Mac doesn't have, compared before anything is sent.</li>
+      <li>Keeps Live Photos, dates and locations intact.</li>
+      <li>Works on the same Wi‑Fi directly, and from anywhere through an encrypted relay.</li>
+      <li>Browse your Mac's library on your iPhone and copy photos back.</li>
+      <li>End-to-end encrypted. Photos are never stored on our servers.</li>
+    </ul>
+    <ul class="features" data-lang="ko">
+      <li>보내기 전에 먼저 비교해서 Mac에 없는 것만 보냅니다.</li>
+      <li>Live Photo, 날짜, 위치를 그대로 유지합니다.</li>
+      <li>같은 Wi‑Fi에서는 직접, 밖에서는 암호화된 중계 서버로 연결합니다.</li>
+      <li>iPhone에서 Mac 보관함을 둘러보고 사진을 가져올 수 있습니다.</li>
+      <li>종단간 암호화. 사진은 서버에 저장되지 않습니다.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <a href="privacy.html" data-lang="en">Privacy</a>
+    <a href="privacy.html" data-lang="ko">개인정보 처리방침</a>
+    · © 2026 PhotoBridge
+  </footer>
+</main>
+<script>
+  // Mac App Store link: fill in when the Mac app is released.
+  var MAC_APP_STORE_URL = "";
+
+  (function () {
+    var asked = new URLSearchParams(location.search).get("lang");
+    var lang = asked || (navigator.languages || [navigator.language || "en"])[0];
+    document.documentElement.lang = /^ko/i.test(lang) ? "ko" : "en";
+    if (MAC_APP_STORE_URL) {
+      var store = document.getElementById("store");
+      store.href = MAC_APP_STORE_URL;
+      store.classList.remove("disabled");
+      store.removeAttribute("aria-disabled");
+      store.querySelector('[data-lang="en"]').textContent = "Download on the Mac App Store";
+      store.querySelector('[data-lang="ko"]').textContent = "Mac App Store에서 받기";
+    } else {
+      document.getElementById("store").addEventListener("click", function (e) { e.preventDefault(); });
+    }
+  })();
+</script>
+</body>
+</html>
